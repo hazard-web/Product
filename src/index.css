@@ -64,10 +64,21 @@
     padding-inline: max(5vw, 16px);
   }
   .pill-btn {
-    @apply inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 font-semibold transition-colors;
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-[2px] px-6 text-[13px] font-semibold uppercase tracking-[0.1em] transition-colors;
   }
   .chip {
-    @apply grid h-11 min-w-11 place-items-center rounded-xl border px-2 text-[15px] font-medium transition-colors;
+    @apply grid h-11 min-w-11 place-items-center rounded-[2px] border px-2 text-[14px] font-medium transition-colors;
+  }
+  .title {
+    font-family: 'Oswald', 'Arial Narrow', system-ui, sans-serif;
+    font-weight: 600;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    font-size: clamp(30px, 3.6vw, 48px);
+  }
+  .link-u {
+    @apply text-[13px] font-semibold uppercase tracking-[0.1em] underline underline-offset-[6px];
   }
 }
 
@@ -175,7 +186,7 @@
 .film-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .film-card {
   position: absolute; right: max(3vw, 16px); bottom: clamp(16px, 4vh, 40px); width: min(400px, calc(100% - 32px));
-  padding: 22px 24px 12px; border-radius: 20px; color: #f6f0e4; background: #24211a; border: 1px solid #3a352b;
+  padding: 22px 24px 12px; border-radius: 4px; color: #f6f0e4; background: #24211a; border: 1px solid #3a352b;
 }
 .film-cue { position: absolute; left: max(3vw, 16px); bottom: 36px; }
 .step-in { animation: stepIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }

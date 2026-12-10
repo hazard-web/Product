@@ -22,7 +22,7 @@ function Slider({ id, label, unit, min, max, value, onChange }: { id: string; la
             max={max}
             value={value}
             onChange={(e) => onChange(Math.min(max, Math.max(min, Number(e.target.value) || min)))}
-            className="h-10 w-[72px] rounded-lg border bg-white px-2 text-right text-base font-semibold"
+            className="h-10 w-[72px] rounded-[2px] border bg-white px-2 text-right text-base font-semibold"
           />
           <span className="text-sm text-stone">{unit}</span>
         </span>
@@ -53,15 +53,15 @@ export function SizeFinder() {
   const pos = (ALL_SIZES.indexOf(r.tee) / (ALL_SIZES.length - 1)) * 100
 
   return (
-    <section id="size" className="band bg-cream">
+    <section id="size" className="band border-t border-line bg-cream">
       <div className="mx-auto grid max-w-[1240px] items-center gap-10 min-[900px]:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)]">
         <div>
-          <p className="eyebrow text-copper-text">NAAP ID</p>
-          <h2 className="font-head mt-3 text-[clamp(36px,4.6vw,56px)]">Find your size before you shop</h2>
+          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-copper-text">NAAP ID</p>
+          <h2 className="title mt-3">Find your size before you shop</h2>
           <p className="mt-4 max-w-[46ch] text-[17px] text-stone">Tell us your height, weight and build. NAAP ID picks your size in every product and remembers it, so the right size is ready on every page.</p>
           <p className="mt-4 max-w-[46ch] text-[17px] text-stone">Every review shows the buyer’s height and size, so you can see how it fits someone like you.</p>
         </div>
-        <div className="rounded-[20px] border bg-paper p-[clamp(18px,3vw,32px)]">
+        <div className="rounded-[4px] border bg-paper p-[clamp(18px,3vw,32px)]">
           <div className="grid gap-5">
             <Slider id="nid-h" label="Height" unit="cm" min={140} max={200} value={v.height} onChange={(height) => set({ height })} />
             <Slider id="nid-w" label="Weight" unit="kg" min={35} max={150} value={v.weight} onChange={(weight) => set({ weight })} />
@@ -83,7 +83,7 @@ export function SizeFinder() {
               ["Women's boxy tee", r.women],
               ['Lounge shorts', r.shorts],
             ].map(([label, size]) => (
-              <div key={label} className="rounded-2xl bg-ink px-3 py-4 text-center text-cream">
+              <div key={label} className="rounded-[2px] bg-ink px-3 py-4 text-center text-cream">
                 <p className="font-head text-[clamp(34px,4vw,48px)] font-bold leading-none text-amber">{size}</p>
                 <p className="mt-2 text-[13px] leading-snug text-dust">{label}</p>
               </div>

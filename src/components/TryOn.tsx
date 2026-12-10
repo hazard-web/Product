@@ -70,10 +70,10 @@ export function TryOn() {
 
   return (
     <Dialog open={tryOn.open} onOpenChange={(v) => !v && closeTryOn()}>
-      <DialogContent className="max-h-[94svh] w-[calc(100%-24px)] max-w-[980px] gap-0 overflow-y-auto rounded-[22px] border-line bg-paper p-0">
+      <DialogContent className="max-h-[94svh] w-[calc(100%-24px)] max-w-[980px] gap-0 overflow-y-auto rounded-[4px] border-line bg-paper p-0">
         <div className="grid min-[760px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div className="p-4 min-[760px]:p-6">
-            <div ref={stage} className="relative aspect-[3/4] touch-none overflow-hidden rounded-2xl bg-[#e9dfcf]">
+            <div ref={stage} className="relative aspect-[3/4] touch-none overflow-hidden rounded-[2px] bg-[#e9dfcf]">
               {photo ? (
                 <img src={photo} alt="Your photo" className="absolute inset-0 h-full w-full object-cover" draggable={false} />
               ) : (
@@ -101,13 +101,13 @@ export function TryOn() {
             <div className="mt-3 flex items-center gap-3">
               <label htmlFor="tryon-scale" className="shrink-0 whitespace-nowrap text-sm font-medium">Size on photo</label>
               <input id="tryon-scale" type="range" min={50} max={200} value={scale} onChange={(e) => setPos((cur) => ({ ...cur, w: (Number(e.target.value) / 100) * 115 }))} className="naap-range min-w-0 flex-1" style={{ ['--fill' as string]: `${((scale - 50) / 150) * 100}%` }} />
-              <button onClick={() => setPos(home(pick.id))} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border bg-white" aria-label="Reset position"><RotateCcw className="h-4 w-4" /></button>
+              <button onClick={() => setPos(home(pick.id))} className="grid h-11 w-11 shrink-0 place-items-center rounded-[2px] border bg-white" aria-label="Reset position"><RotateCcw className="h-4 w-4" /></button>
             </div>
           </div>
 
           <div className="grid content-start gap-5 border-t p-5 min-[760px]:border-l min-[760px]:border-t-0 min-[760px]:p-7">
             <div className="pr-8">
-              <DialogTitle className="font-head text-[32px]">Try it on</DialogTitle>
+              <DialogTitle className="title text-[32px]">Try it on</DialogTitle>
               <DialogDescription className="mt-1 text-[15px] text-stone">Line the tee up with your shoulders to see the design and fit on you.</DialogDescription>
             </div>
 
@@ -128,7 +128,7 @@ export function TryOn() {
                   const op = PRODUCT[o.id]
                   const on = o.id === pick.id && o.colour === pick.colour
                   return (
-                    <button key={`${o.id}-${o.colour}`} role="radio" aria-checked={on} aria-label={`${op.name}${op.colours.length > 1 ? `, ${op.colours[o.colour].name}` : ''}`} onClick={() => choose(o.id, o.colour)} className={cn('aspect-square rounded-xl border-2 bg-[#efe6d6] p-1', on ? 'border-amber' : 'border-transparent hover:border-line')}>
+                    <button key={`${o.id}-${o.colour}`} role="radio" aria-checked={on} aria-label={`${op.name}${op.colours.length > 1 ? `, ${op.colours[o.colour].name}` : ''}`} onClick={() => choose(o.id, o.colour)} className={cn('aspect-square rounded-[2px] border-2 bg-[#efe6d6] p-1', on ? 'border-amber' : 'border-transparent hover:border-line')}>
                       <GarmentArt product={op} colour={o.colour} shadow={false} className="h-full w-full" />
                     </button>
                   )

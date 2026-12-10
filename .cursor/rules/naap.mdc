@@ -9,8 +9,8 @@ React 19 + TypeScript + Vite + Tailwind CSS 3 + shadcn/ui. Package manager: pnpm
 
 ## Brand
 - Colours come from Tailwind tokens in `tailwind.config.js`: `ink` #17140f, `coal` #24211a, `seam` #3a352b, `cream` #f6f0e4, `paper` #fcf9f2, `line` #e5dccb, `amber` #f0a83a, `copper` #c17a44, `copper-text` #a8561b (copper for text on cream), `stone` #6b6358, `dust` #b9ae9c. Use these tokens, not new hex values.
-- Headlines use the `font-head` class (Oswald). Body text is DM Sans. Small labels above headings use the `eyebrow` class, in `text-amber` on dark grounds and `text-copper-text` on cream.
-- Sections alternate dark (`bg-ink`) and cream (`bg-cream`), with rounded cards: `bg-paper` with a `border` on cream, `bg-coal` with `border-seam` on dark.
+- Headlines use Oswald (`title` for section titles, `font-head` elsewhere). Body text is DM Sans. Avoid small labels above headings except in the hero.
+- Clean retail layout: square corners (2px to 4px radius), hairline `border-line` dividers, no card borders around products, uppercase section titles with the `title` class, buttons with `pill-btn` (square, uppercase, tracked). Sections alternate dark (`bg-ink`) and cream (`bg-cream`).
 - Copy is plain and short. Prices are in rupees with `inr()` from `src/data.ts`.
 
 ## Code

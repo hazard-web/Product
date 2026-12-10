@@ -44,7 +44,7 @@ function Film({ id, label, drawingLabel, steps, setup, dark, children }: {
         <div ref={card} className="film-card">
           <div key={step} className="step-in">
             <p className="font-head text-[44px] font-bold leading-none text-amber">{step + 1}</p>
-            <h3 className="font-head mt-2 text-[clamp(24px,2.3vw,30px)]">{steps[step].title}</h3>
+            <h3 className="font-head mt-2 text-[clamp(24px,2.3vw,30px)] uppercase">{steps[step].title}</h3>
             <p className="mt-2 text-[15px] text-dust min-[900px]:text-base">{steps[step].text}</p>
           </div>
           {children}

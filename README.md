@@ -41,7 +41,7 @@ You need Node.js 20 or newer. If `corepack` isn't available, run `npm install -g
 | Garment and artist print drawings | `src/svg-defs.ts` |
 | Scroll film drawings and timing | `src/films/fit.ts`, `src/films/tryon.ts` |
 | Scroll engine (pinning and smoothing) | `src/lib/engine.ts` |
-| Page sections | `src/components/` (`Hero`, `Films`, `SizeFinder`, `Shop`, `Closing`) |
+| Page sections | `src/components/` (`Header` with offer bar, `Hero`, `Shop` with category banners, `Films`, `SizeFinder`, `Closing`) |
 | Try-on panel | `src/components/TryOn.tsx` |
 | Bag and checkout | `src/components/BagSheet.tsx`, `src/bag.tsx` |
 

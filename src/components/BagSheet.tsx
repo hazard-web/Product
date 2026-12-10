@@ -34,14 +34,14 @@ function LineRow({ line, editable }: { line: Line; editable: boolean }) {
   const p = PRODUCT[line.id]
   return (
     <li className="grid grid-cols-[72px_minmax(0,1fr)_auto] items-center gap-3.5 border-b py-3.5">
-      <div className="grid h-[84px] w-[72px] place-items-center rounded-xl bg-[#efe6d6]">
+      <div className="grid h-[84px] w-[72px] place-items-center rounded-[2px] bg-[#efe6d6]">
         <GarmentArt product={p} colour={line.colour} shadow={false} className="h-[92%] w-[92%]" />
       </div>
       <div>
         <h3 className="font-head text-[17px]">{p.name}</h3>
         <p className="text-sm text-stone">{p.colours.length > 1 ? `${p.colours[line.colour].name}, ` : ''}size {line.size}{editable ? '' : `, qty ${line.qty}`}</p>
         {editable && (
-          <div className="mt-1.5 inline-flex items-center rounded-full border">
+          <div className="mt-1.5 inline-flex items-center rounded-[2px] border">
             <button className="grid h-10 w-10 place-items-center" aria-label={`One less ${p.name}`} onClick={() => setQty(line.key, line.qty - 1)}><Minus className="h-4 w-4" /></button>
             <span className="min-w-[22px] text-center font-semibold">{line.qty}</span>
             <button className="grid h-10 w-10 place-items-center" aria-label={`One more ${p.name}`} onClick={() => setQty(line.key, line.qty + 1)}><Plus className="h-4 w-4" /></button>
@@ -84,7 +84,7 @@ export function BagSheet() {
     onChange: set(k),
     'aria-invalid': !!errors[k],
     'aria-describedby': errors[k] ? `co-${k}-err` : undefined,
-    className: 'h-11 text-base',
+    className: 'h-11 rounded-[2px] text-base',
   })
 
   function placeOrder(e: FormEvent) {
@@ -111,9 +111,9 @@ export function BagSheet() {
       <SheetContent side="right" className="flex w-full flex-col gap-0 border-line bg-paper p-0 sm:max-w-[420px]">
         <div className="flex min-h-[72px] items-center gap-2 border-b px-5 pr-14">
           {view === 'details' && (
-            <button className="-ml-2 grid h-11 w-11 place-items-center rounded-full" aria-label="Back to bag" onClick={() => setView('bag')}><ArrowLeft className="h-5 w-5" /></button>
+            <button className="-ml-2 grid h-11 w-11 place-items-center" aria-label="Back to bag" onClick={() => setView('bag')}><ArrowLeft className="h-5 w-5" /></button>
           )}
-          <SheetTitle className="font-head text-[28px]">{view === 'bag' ? 'Your bag' : view === 'details' ? 'Delivery and payment' : 'Order placed'}</SheetTitle>
+          <SheetTitle className="title text-[26px]">{view === 'bag' ? 'Your bag' : view === 'details' ? 'Delivery and payment' : 'Order placed'}</SheetTitle>
           <SheetDescription className="sr-only">{view === 'bag' ? `${count} items in your bag` : view === 'details' ? 'Enter delivery details and choose how to pay' : 'Your order summary'}</SheetDescription>
         </div>
 
@@ -147,13 +147,13 @@ export function BagSheet() {
                 <Field id="co-pin" label="PIN code" error={errors.pin}><Input {...input('pin')} inputMode="numeric" autoComplete="postal-code" maxLength={6} /></Field>
               </div>
               <Field id="co-email" label="Email" error={errors.email}><Input {...input('email')} type="email" autoComplete="email" /></Field>
-              <Field id="co-address" label="Address" error={errors.address}><Textarea {...input('address')} autoComplete="street-address" rows={3} className="text-base" /></Field>
+              <Field id="co-address" label="Address" error={errors.address}><Textarea {...input('address')} autoComplete="street-address" rows={3} className="rounded-[2px] text-base" /></Field>
               <Field id="co-city" label="City" error={errors.city}><Input {...input('city')} autoComplete="address-level2" /></Field>
               <fieldset className="grid gap-2">
                 <legend className="mb-2 text-sm font-medium">Pay with</legend>
                 <RadioGroup value={f.pay} onValueChange={(v) => setF((p) => ({ ...p, pay: v }))} className="gap-2">
                   {Object.entries(PAY).map(([k, label]) => (
-                    <Label key={k} htmlFor={`pay-${k}`} className={cn('flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-4 text-[15px] font-normal', f.pay === k && 'border-ink')}>
+                    <Label key={k} htmlFor={`pay-${k}`} className={cn('flex min-h-12 cursor-pointer items-center gap-3 rounded-[2px] border px-4 text-[15px] font-normal', f.pay === k && 'border-ink')}>
                       <RadioGroupItem id={`pay-${k}`} value={k} />
                       {label}{k === 'cod' ? <span className="ml-auto text-sm text-stone">+{inr(COD_FEE)}</span> : <span className="ml-auto text-sm text-copper-text">Free delivery</span>}
                     </Label>
