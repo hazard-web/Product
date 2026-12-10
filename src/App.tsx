@@ -26,6 +26,19 @@ const ZONES: [string, string][] = [
 
 export default function App() {
   const [active, setActive] = useState('')
+  const [markInView, setMarkInView] = useState(true)
+
+  // The header logo stays hidden while the big hero NAAP is on screen, so the name shows once.
+  useEffect(() => {
+    const el = document.getElementById('hero-mark')
+    if (!el || !('IntersectionObserver' in window)) {
+      setMarkInView(false)
+      return
+    }
+    const io = new IntersectionObserver(([e]) => setMarkInView(e.intersectionRatio > 0.4), { rootMargin: '-64px 0px 0px 0px', threshold: [0, 0.4, 1] })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
 
   useEffect(() => {
     startEngine()
@@ -48,7 +61,7 @@ export default function App() {
     <StoreProvider>
       <GarmentDefs />
       <OfferBar />
-      <Header active={active} />
+      <Header active={active} showLogo={!markInView} />
       <main>
         <Hero />
         <FitFilm />

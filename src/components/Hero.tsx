@@ -21,11 +21,14 @@ export function Hero() {
   return (
     <section id="home" aria-label="NAAP" className="hero-tape grid bg-mist text-ink min-[900px]:min-h-[calc(100svh-98px)] min-[900px]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] min-[1200px]:grid-cols-[560px_minmax(0,1fr)]">
       <div className="flex flex-col justify-center px-[max(5vw,20px)] pb-2 pt-10 min-[900px]:py-12 min-[900px]:pl-[clamp(40px,5.5vw,80px)] min-[900px]:pr-10">
-        <p className="text-[15px] font-semibold text-copper-text">
-          <span lang="hi" className="font-bold">नाप</span> means measurement
+        <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-copper-text min-[900px]:text-[13px]">A new artist drop every month</p>
+        <h1 id="hero-mark" className="hero-mark font-head mt-3 font-bold min-[900px]:mt-3.5">NAAP</h1>
+        <span className="mt-4 block h-[7px] w-24 rounded-full bg-amber min-[900px]:mt-5" aria-hidden="true" />
+        <p className="mt-4 text-[16px] font-semibold min-[900px]:text-[17px]">
+          <span lang="hi" className="font-bold text-copper-text">नाप</span> means measurement
         </p>
-        <h1 className="font-head mt-4 text-[clamp(52px,5.8vw,84px)] font-semibold uppercase leading-[0.95] tracking-[0.005em]">Clothes that fit India.</h1>
-        <p className="mt-5 max-w-[40ch] text-[16px] leading-relaxed text-stone min-[900px]:text-[17px]">Same heavyweight tee, same {inr(HEAVY.price)}, from S to 5XL. Pick your size on the tape and watch it change.</p>
+        <h2 className="font-head mt-5 text-[clamp(30px,3.2vw,42px)] font-semibold leading-[1.05]">Clothes that fit India.</h2>
+        <p className="mt-3.5 max-w-[40ch] text-[16px] leading-relaxed text-stone min-[900px]:text-[17px]">Youth fashion built on Indian bodies and Indian artists, with virtual try-on, in every size from XS to 5XL.</p>
         <div className="mt-7 flex flex-wrap gap-2.5">
           <a href="#shop" className="pill-btn bg-ink text-white hover:bg-black">Shop now</a>
           <a href="#size" className="pill-btn border border-ink text-ink hover:bg-white">Find my size</a>

@@ -38,7 +38,7 @@ export function OfferBar() {
   )
 }
 
-export function Header({ active }: { active: string }) {
+export function Header({ active, showLogo = true }: { active: string; showLogo?: boolean }) {
   const { count, setOpen, pulse } = useStore()
   const [bump, setBump] = useState(false)
   const [menu, setMenu] = useState(false)
@@ -55,10 +55,10 @@ export function Header({ active }: { active: string }) {
       <div className="mx-auto grid h-16 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-[max(3vw,16px)]">
         <div className="flex items-center">
           <button onClick={() => setMenu(true)} aria-label="Open menu" className="-ml-2.5 grid h-11 w-11 place-items-center min-[960px]:hidden"><Menu className="h-5 w-5" /></button>
-          <a href="#home" aria-label="NAAP home" className="hidden min-[960px]:inline-flex"><Logo /></a>
+          <a href="#home" aria-label="NAAP home" aria-hidden={!showLogo} tabIndex={showLogo ? undefined : -1} className={cn('hidden transition-opacity duration-300 min-[960px]:inline-flex', !showLogo && 'pointer-events-none opacity-0')}><Logo /></a>
         </div>
         <div className="justify-self-center">
-          <a href="#home" aria-label="NAAP home" className="min-[960px]:hidden"><Logo hindi={false} /></a>
+          <a href="#home" aria-label="NAAP home" aria-hidden={!showLogo} tabIndex={showLogo ? undefined : -1} className={cn('inline-flex transition-opacity duration-300 min-[960px]:hidden', !showLogo && 'pointer-events-none opacity-0')}><Logo hindi={false} /></a>
           <nav aria-label="Main" className="hidden items-center gap-1 min-[960px]:flex">
             {LINKS.map((l) => (
               <a key={l.id} href={`#${l.id}`} className={cn('relative px-4 py-5 text-[13px] font-semibold uppercase tracking-[0.12em] transition-colors hover:text-ink', active === l.id ? 'text-ink' : 'text-stone')}>
