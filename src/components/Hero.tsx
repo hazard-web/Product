@@ -13,10 +13,10 @@ function Tape() {
     return <path key={i} d={`M${x} 0v${h}`} />
   })
   return (
-    <svg viewBox="0 0 180 20" className="tape mt-3 block h-[20px] w-[180px]" aria-hidden="true">
+    <svg viewBox="0 0 180 20" className="tape mx-auto mt-3 block h-[18px] w-[170px]" aria-hidden="true">
       <rect width="180" height="20" rx="3" fill="#f0a83a" />
-      <g stroke="#17140f" strokeWidth="1.2">{ticks}</g>
-      <rect x="166" y="3" width="10" height="14" rx="1.5" fill="#c9c1b0" />
+      <g stroke="#111111" strokeWidth="1.2">{ticks}</g>
+      <rect x="166" y="3" width="10" height="14" rx="1.5" fill="#cfcfca" />
     </svg>
   )
 }
@@ -40,27 +40,19 @@ export function Hero({ day, onDay }: { day: boolean; onDay: (v: boolean) => void
   }
 
   return (
-    <section id="home" aria-label="NAAP" className={cn('hero relative flex min-h-[calc(100svh-100px)] flex-col overflow-hidden pt-[clamp(16px,4vh,40px)]', day && 'day')}>
-      <div className="hero-glow" />
-
-      <div className="relative mx-auto grid w-full max-w-[1240px] items-end gap-x-14 gap-y-4 px-[max(5vw,16px)] pt-2 min-[900px]:pt-4 min-[900px]:grid-cols-[auto_minmax(0,1fr)]">
-        <div>
-          <p className="eyebrow">A new artist drop every month</p>
-          <h1 className="font-head mt-3 text-[clamp(64px,min(12vw,15vh),150px)] font-bold leading-[.86]">NAAP</h1>
-          <Tape />
-          <p className="soft mt-2 text-[15px]"><span lang="hi" className="font-medium">नाप</span> means measurement</p>
-        </div>
-        <div className="pb-1">
-          <p className="font-head text-[clamp(30px,3.2vw,44px)]">Clothes that fit India.</p>
-          <p className="soft mt-2 max-w-[50ch] text-[16px] min-[600px]:text-[17px]">Youth fashion built on Indian bodies and Indian artists, with virtual try-on, in every size from XS to 5XL.</p>
-          <div className="mt-4 flex flex-wrap gap-2.5 min-[600px]:mt-5 min-[600px]:gap-3">
-            <a href="#shop" className="pill-btn bg-amber text-ink hover:bg-[#f5b85a] max-[600px]:px-4">Shop now</a>
-            <a href="#size" className={cn('pill-btn border max-[600px]:px-4', day ? 'border-ink/25 text-ink hover:bg-ink/5' : 'border-cream/30 text-cream hover:bg-cream/10')}>Find my size</a>
-          </div>
+    <section id="home" aria-label="NAAP" className={cn('hero relative flex min-h-[calc(100svh-98px)] flex-col justify-center overflow-hidden', day && 'day')}>
+      <div className="relative mx-auto flex w-full max-w-[1240px] flex-col items-center px-[max(5vw,16px)] pt-[clamp(24px,5vh,56px)] text-center">
+        <h1 className="font-head text-[clamp(72px,min(11vw,13vh),132px)] font-bold leading-[.85] tracking-[0.03em]">NAAP</h1>
+        <Tape />
+        <p className="soft mt-2.5 text-[15px] tracking-[0.02em]"><span lang="hi" className="font-semibold">नाप</span> means measurement</p>
+        <p className="font-head mt-[clamp(14px,2.4vh,24px)] text-[clamp(24px,2.4vw,34px)] font-medium uppercase tracking-[0.02em]">Clothes that fit India.</p>
+        <div className="mt-[clamp(14px,2.4vh,24px)] flex flex-wrap justify-center gap-2.5">
+          <a href="#shop" className={cn('pill-btn', day ? 'bg-ink text-white hover:bg-black' : 'bg-white text-ink hover:bg-white/90')}>Shop now</a>
+          <a href="#size" className={cn('pill-btn border', day ? 'border-ink/30 bg-white/60 text-ink hover:bg-white' : 'border-white/30 text-white hover:bg-white/10')}>Find my size</a>
         </div>
       </div>
 
-      <div className="relative mt-[clamp(20px,4vh,40px)]">
+      <div className="relative mt-[clamp(18px,3.6vh,36px)]">
         <div className="rail-bar" aria-hidden="true" />
         <div ref={rail} className="rail" role="radiogroup" aria-label="Heavyweight Oversized Tee sizes">
           {GRADES.map((g, i) => (
@@ -86,25 +78,21 @@ export function Hero({ day, onDay }: { day: boolean; onDay: (v: boolean) => void
               </span>
               <span className="rail-chip">
                 {g.size}
-                {g.size === mine && <i className="ml-1.5 inline-block h-2 w-2 rounded-full bg-copper" aria-hidden="true" />}
+                {g.size === mine && <i className="ml-1.5 inline-block h-2 w-2 rounded-full bg-amber" aria-hidden="true" />}
               </span>
             </button>
           ))}
         </div>
-        <div className="mx-auto mt-3 flex w-full max-w-[1240px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-[max(5vw,16px)]">
-          <p className="soft text-[15px]">
-            <span className="strong font-semibold">{HEAVY.name}, {HEAVY.colours[colour].name.toLowerCase()}.</span> Same cut and same price, {inr(HEAVY.price)}, from S to 5XL.
-            {mine ? ` Your NAAP ID size is ${mine}.` : ''}
-          </p>
-          <button onClick={() => add(HEAVY.id, size, colour)} className="pill-btn bg-amber text-ink hover:bg-[#f5b85a]">Add size {size} to bag</button>
-        </div>
       </div>
 
-      <div className="relative mx-auto mt-auto flex w-full max-w-[1240px] items-center justify-between gap-3 px-[max(5vw,16px)] pb-5 pt-5 text-sm">
-        <span className="cue soft max-[600px]:hidden"><i />Scroll to discover</span>
-        <label className={cn('ml-auto flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-[2px] px-4 text-[12px] font-semibold uppercase tracking-[0.1em]', day ? 'glass-light text-ink' : 'glass-dark text-cream')}>
+      <div className="relative mx-auto flex w-full max-w-[1240px] flex-wrap items-center justify-center gap-x-6 gap-y-3 px-[max(5vw,16px)] pb-6 pt-[clamp(16px,3vh,28px)] min-[760px]:justify-between">
+        <p className="soft text-center text-[14px] min-[760px]:text-left">
+          <span className="strong font-semibold">{HEAVY.name}</span>, {inr(HEAVY.price)} in every size.{mine ? ` Your NAAP ID size is ${mine}.` : ''}
+          <button onClick={() => add(HEAVY.id, size, colour)} className="link-u strong ml-3 align-baseline">Add {size} to bag</button>
+        </p>
+        <label className={cn('flex min-h-[40px] cursor-pointer items-center gap-2.5 rounded-[2px] px-3.5 text-[11px] font-semibold uppercase tracking-[0.12em]', day ? 'border border-line bg-white/70 text-ink' : 'border border-white/20 text-white')}>
           Day
-          <Switch checked={!day} onCheckedChange={(v) => onDay(!v)} aria-label="Night view" className="data-[state=checked]:bg-amber data-[state=unchecked]:bg-[#d8cdb9]" />
+          <Switch checked={!day} onCheckedChange={(v) => onDay(!v)} aria-label="Night view" className="data-[state=checked]:bg-amber data-[state=unchecked]:bg-[#d6d6d2]" />
           Night
         </label>
       </div>

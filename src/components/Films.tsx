@@ -41,7 +41,7 @@ function Film({ id, label, drawingLabel, steps, setup, children }: {
         <span className="cue film-cue text-stone"><i />Scroll to discover</span>
         <div ref={card} className="film-card">
           <div key={step} className="step-in">
-            <p className="font-head text-[44px] font-bold leading-none text-copper">{step + 1}</p>
+            <p className="font-head text-[44px] font-bold leading-none text-ink">{step + 1}</p>
             <h3 className="font-head mt-2 text-[clamp(24px,2.3vw,30px)] uppercase">{steps[step].title}</h3>
             <p className="mt-2 text-[15px] text-stone min-[900px]:text-base">{steps[step].text}</p>
           </div>

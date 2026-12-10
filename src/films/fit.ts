@@ -2,8 +2,8 @@ import { aimCamera, back, ease, lerp, seg, svgEl, type Box } from '@/lib/motion'
 import { OT_OUTLINE } from '@/svg-defs'
 import { GRADES } from '@/data'
 
-const INK = '#17140f'
-const COPPER = '#a8561b'
+const INK = '#111111'
+const COPPER = '#9c5a06'
 const AMBER = '#f0a83a'
 
 const MEASURE: Box = { x: 340, y: 150, w: 560, h: 540 }
@@ -25,8 +25,8 @@ export function setupFit(svg: SVGSVGElement, card: HTMLElement) {
     ticks += `M${x},716v${i % 10 ? (i % 5 ? 8 : 13) : 18}`
     if (i % 10 === 0 && i) nums += `<text x="${x}" y="748" text-anchor="middle" font-size="13" font-family="Oswald,sans-serif" fill="${INK}">${i}</text>`
   }
-  svg.innerHTML = `<defs><pattern id="paper" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.4" fill="${INK}" fill-opacity=".18"/></pattern><radialGradient id="studio" gradientUnits="userSpaceOnUse" cx="600" cy="380" r="640"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#efe6d6"/></radialGradient></defs>
-<rect x="-4000" y="-4000" width="9200" height="9000" fill="#f6f0e4"/>
+  svg.innerHTML = `<defs><pattern id="paper" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.4" fill="${INK}" fill-opacity=".18"/></pattern><radialGradient id="studio" gradientUnits="userSpaceOnUse" cx="600" cy="380" r="640"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1f1ee"/></radialGradient></defs>
+<rect x="-4000" y="-4000" width="9200" height="9000" fill="#f4f4f1"/>
 <rect data-k="paper" x="-4000" y="-4000" width="9200" height="9000" fill="url(#paper)"/>
 <rect data-k="studio" x="-4000" y="-4000" width="9200" height="9000" fill="url(#studio)" opacity="0"/>
 <g data-k="tape" transform="rotate(-2 600 730)"><rect x="140" y="712" width="940" height="48" rx="4" fill="${AMBER}"/><path d="${ticks}" stroke="${INK}" stroke-width="1.3"/>${nums}</g>

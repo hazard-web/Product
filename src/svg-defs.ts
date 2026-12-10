@@ -1,5 +1,5 @@
-const INK = '#17140f'
-const CREAM = '#f6f0e4'
+const INK = '#111111'
+const CREAM = '#ffffff'
 const AMBER = '#f0a83a'
 const COPPER = '#c17a44'
 

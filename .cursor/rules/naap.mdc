@@ -8,9 +8,9 @@ alwaysApply: true
 React 19 + TypeScript + Vite + Tailwind CSS 3 + shadcn/ui. Package manager: pnpm. Path alias `@/` points to `src/`.
 
 ## Brand
-- Colours come from Tailwind tokens in `tailwind.config.js`: `ink` #17140f, `coal` #24211a, `seam` #3a352b, `cream` #f6f0e4, `paper` #fcf9f2, `line` #e5dccb, `amber` #f0a83a, `copper` #c17a44, `copper-text` #a8561b (copper for text on cream), `stone` #6b6358, `dust` #b9ae9c. Use these tokens, not new hex values.
-- Headlines use Oswald (`title` for section titles, `font-head` elsewhere). Body text is DM Sans. Avoid small labels above headings except in the hero.
-- Clean, light retail layout: cream and sand grounds, amber for the offer strip and join band, black only for text, garments, the phone and primary buttons. Square corners (2px to 4px radius), hairline `border-line` dividers, no card borders around products, uppercase section titles with the `title` class, buttons with `pill-btn` (square, uppercase, tracked).
+- Colours come from Tailwind tokens in `tailwind.config.js`: `ink` #111111 (text, main buttons), `cream` #ffffff (page ground), `mist` #f1f1ee (hero banner, image backgrounds, join band), `paper` #ffffff (cards), `line` #e7e7e4 (hairlines), `amber` #f0a83a (the one brand accent: tape measure, logo mark, selected states, artist drops banner), `copper-text` #9c5a06 (small accent text), `stone` #6b6b6b (secondary text). Use these tokens, not new hex values. Keep amber sparing.
+- Headlines use Oswald (`title` for section titles, `font-head` elsewhere). Body text is DM Sans. Avoid small labels above headings. The brand line "नाप means measurement" sits under the NAAP wordmark in the hero, and the header logo shows नाप beside NAAP: keep both.
+- Clean, neutral retail layout in the style of big fashion brands: white and light grey grounds, near-black text and main buttons, amber only as an accent. Square corners (2px to 4px radius), hairline `border-line` dividers, no card borders around products, uppercase section titles with the `title` class, buttons with `pill-btn` (square, uppercase, tracked).
 - Page order: hero, fit film, try-on film, NAAP ID, category banners, shop, promises, join, footer. Keep the films and try-on straight after the hero.
 - Copy is plain and short. Prices are in rupees with `inr()` from `src/data.ts`.
 

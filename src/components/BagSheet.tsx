@@ -34,7 +34,7 @@ function LineRow({ line, editable }: { line: Line; editable: boolean }) {
   const p = PRODUCT[line.id]
   return (
     <li className="grid grid-cols-[72px_minmax(0,1fr)_auto] items-center gap-3.5 border-b py-3.5">
-      <div className="grid h-[84px] w-[72px] place-items-center rounded-[2px] bg-[#efe6d6]">
+      <div className="grid h-[84px] w-[72px] place-items-center rounded-[2px] bg-[#f1f1ee]">
         <GarmentArt product={p} colour={line.colour} shadow={false} className="h-[92%] w-[92%]" />
       </div>
       <div>
@@ -119,7 +119,7 @@ export function BagSheet() {
 
         {view === 'bag' && (
           <>
-            <div className="bg-[#efe6d6] px-5 py-3.5 text-sm">
+            <div className="bg-[#f1f1ee] px-5 py-3.5 text-sm">
               <p>Free delivery when you pay online. Your first exchange is free if the size is wrong.</p>
             </div>
             <ul className="flex-1 overflow-y-auto px-5 py-2">

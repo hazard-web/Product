@@ -73,7 +73,7 @@ export function TryOn() {
       <DialogContent className="max-h-[94svh] w-[calc(100%-24px)] max-w-[980px] gap-0 overflow-y-auto rounded-[4px] border-line bg-paper p-0">
         <div className="grid min-[760px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div className="p-4 min-[760px]:p-6">
-            <div ref={stage} className="relative aspect-[3/4] touch-none overflow-hidden rounded-[2px] bg-[#e9dfcf]">
+            <div ref={stage} className="relative aspect-[3/4] touch-none overflow-hidden rounded-[2px] bg-[#ececea]">
               {photo ? (
                 <img src={photo} alt="Your photo" className="absolute inset-0 h-full w-full object-cover" draggable={false} />
               ) : (
@@ -128,7 +128,7 @@ export function TryOn() {
                   const op = PRODUCT[o.id]
                   const on = o.id === pick.id && o.colour === pick.colour
                   return (
-                    <button key={`${o.id}-${o.colour}`} role="radio" aria-checked={on} aria-label={`${op.name}${op.colours.length > 1 ? `, ${op.colours[o.colour].name}` : ''}`} onClick={() => choose(o.id, o.colour)} className={cn('aspect-square rounded-[2px] border-2 bg-[#efe6d6] p-1', on ? 'border-amber' : 'border-transparent hover:border-line')}>
+                    <button key={`${o.id}-${o.colour}`} role="radio" aria-checked={on} aria-label={`${op.name}${op.colours.length > 1 ? `, ${op.colours[o.colour].name}` : ''}`} onClick={() => choose(o.id, o.colour)} className={cn('aspect-square rounded-[2px] border-2 bg-[#f1f1ee] p-1', on ? 'border-amber' : 'border-transparent hover:border-line')}>
                       <GarmentArt product={op} colour={o.colour} shadow={false} className="h-full w-full" />
                     </button>
                   )

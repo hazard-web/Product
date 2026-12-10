@@ -1,8 +1,8 @@
 import { aimCamera, back, ease, lerp, seg } from '@/lib/motion'
 
-const INK = '#17140f'
-const COAL = '#24211a'
-const CREAM = '#f6f0e4'
+const INK = '#111111'
+const COAL = '#1f1f1f'
+const CREAM = '#ffffff'
 const AMBER = '#f0a83a'
 
 const CHIPS = [
@@ -21,23 +21,23 @@ const SIZES = ['S', 'M', 'L', 'XL', '2XL']
 
 export function setupTryOn(svg: SVGSVGElement, card: HTMLElement) {
   svg.innerHTML = `<defs><radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="600" cy="400" r="420"><stop offset="0" stop-color="${AMBER}" stop-opacity=".26"/><stop offset="1" stop-color="${AMBER}" stop-opacity="0"/></radialGradient><clipPath id="photoClip"><rect x="470" y="128" width="260" height="356" rx="16"/></clipPath></defs>
-<rect x="-4000" y="-4000" width="9200" height="9000" fill="${CREAM}"/>
+<rect x="-4000" y="-4000" width="9200" height="9000" fill="#f4f4f1"/>
 <circle cx="600" cy="400" r="420" fill="url(#glow)"/>
-<g data-k="chips" font-family="'DM Sans',sans-serif" font-size="17" font-weight="500">${CHIPS.map((c) => `<g><rect x="${-(c.t.length * 4.6 + 22)}" y="-20" width="${c.t.length * 9.2 + 44}" height="40" rx="20" fill="#fcf9f2" stroke="#e5dccb"/><text text-anchor="middle" y="6" fill="${INK}">${c.t}</text></g>`).join('')}</g>
-<rect x="436" y="56" width="328" height="668" rx="48" fill="${COAL}" stroke="#3a352b" stroke-width="2"/>
+<g data-k="chips" font-family="'DM Sans',sans-serif" font-size="17" font-weight="500">${CHIPS.map((c) => `<g><rect x="${-(c.t.length * 4.6 + 22)}" y="-20" width="${c.t.length * 9.2 + 44}" height="40" rx="20" fill="#ffffff" stroke="#e7e7e4"/><text text-anchor="middle" y="6" fill="${INK}">${c.t}</text></g>`).join('')}</g>
+<rect x="436" y="56" width="328" height="668" rx="48" fill="${COAL}" stroke="#333333" stroke-width="2"/>
 <rect x="452" y="72" width="296" height="636" rx="36" fill="${CREAM}"/>
 <rect x="566" y="84" width="68" height="18" rx="9" fill="${COAL}"/>
 <text x="474" y="118" font-family="Oswald,sans-serif" font-weight="700" font-size="20" fill="${INK}">NAAP</text>
 <g data-k="dots">${[0, 1, 2].map((i) => `<circle cx="${700 + i * 14}" cy="112" r="4.5" fill="${INK}" fill-opacity=".2"/>`).join('')}</g>
-<rect x="470" y="128" width="260" height="356" rx="16" fill="#e9dfcf"/>
+<rect x="470" y="128" width="260" height="356" rx="16" fill="#ececea"/>
 <g clip-path="url(#photoClip)">
   <g data-k="person" opacity="0" transform="translate(390 152) scale(.7)"><use href="#person"/><g style="color:#9a948a"><use href="#tee"/></g><g data-k="newtee" style="color:#1d1b17" opacity="0"><use href="#art-warli"/></g></g>
   <rect data-k="scan" x="470" y="128" width="260" height="4" fill="${AMBER}" opacity="0"/>
 </g>
 <g data-k="upload"><rect x="486" y="144" width="228" height="324" rx="12" fill="none" stroke="${INK}" stroke-opacity=".35" stroke-width="2" stroke-dasharray="8 6"/><path d="M600,268 V318 M582,286 L600,268 L618,286 M572,330 H628" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><text x="600" y="362" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="16" font-weight="500" fill="${INK}">Upload a photo</text></g>
 <g data-k="pick" opacity="0">
-  ${THUMBS.map((t, i) => `<g transform="translate(${474 + i * 64} 498)"><rect width="56" height="56" rx="10" fill="#fcf9f2" stroke="${i === 0 ? AMBER : '#e2d8c6'}" stroke-width="${i === 0 ? 3 : 1.5}"/><svg x="4" y="4" width="48" height="48" viewBox="120 120 360 380"><g style="color:${t.base}"><use href="#${t.art}"/></g></svg></g>`).join('')}
-  ${SIZES.map((s, i) => `<g transform="translate(${474 + i * 52} 570)"><rect width="46" height="32" rx="16" fill="${s === 'L' ? AMBER : 'none'}" stroke="${s === 'L' ? AMBER : '#cfc3ad'}" stroke-width="1.5"/><text x="23" y="21" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="14" font-weight="600" fill="${INK}">${s}</text></g>`).join('')}
+  ${THUMBS.map((t, i) => `<g transform="translate(${474 + i * 64} 498)"><rect width="56" height="56" rx="10" fill="#ffffff" stroke="${i === 0 ? AMBER : '#e2e2de'}" stroke-width="${i === 0 ? 3 : 1.5}"/><svg x="4" y="4" width="48" height="48" viewBox="120 120 360 380"><g style="color:${t.base}"><use href="#${t.art}"/></g></svg></g>`).join('')}
+  ${SIZES.map((s, i) => `<g transform="translate(${474 + i * 52} 570)"><rect width="46" height="32" rx="16" fill="${s === 'L' ? AMBER : 'none'}" stroke="${s === 'L' ? AMBER : '#d0d0cc'}" stroke-width="1.5"/><text x="23" y="21" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="14" font-weight="600" fill="${INK}">${s}</text></g>`).join('')}
   <text x="474" y="626" font-family="'DM Sans',sans-serif" font-size="14" fill="${INK}" fill-opacity=".7">NAAP ID suggests L</text>
 </g>
 <g data-k="buy" opacity="0"><rect x="474" y="644" width="252" height="44" rx="22" fill="${INK}"/><text x="600" y="672" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="16" font-weight="600" fill="${CREAM}">Add to bag, ₹799</text></g>

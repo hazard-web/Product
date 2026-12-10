@@ -19,7 +19,7 @@ function showShop(f: Filter) {
 
 export function Categories() {
   const tiles = [
-    { f: 'basic' as Filter, title: 'The basics', sub: 'Heavyweight tees and shorts, from ₹549', product: PRODUCT.heavy, colour: 0, bg: 'bg-[#e9dfcf] text-ink', btn: 'border-ink text-ink hover:bg-ink hover:text-cream' },
+    { f: 'basic' as Filter, title: 'The basics', sub: 'Heavyweight tees and shorts, from ₹549', product: PRODUCT.heavy, colour: 0, bg: 'bg-[#ececea] text-ink', btn: 'border-ink text-ink hover:bg-ink hover:text-cream' },
     { f: 'artist' as Filter, title: 'Artist drops', sub: 'Indian art, printed to order, ₹799', product: PRODUCT.warli, colour: 0, bg: 'bg-amber text-ink', btn: 'border-ink text-ink hover:bg-ink hover:text-cream' },
   ]
   return (
@@ -48,7 +48,7 @@ function Card({ product }: { product: Product }) {
 
   return (
     <article id={`t-${product.id}`} className="group min-w-0">
-      <div className="relative aspect-[4/5] overflow-hidden bg-[#efe6d6]">
+      <div className="relative aspect-[4/5] overflow-hidden bg-[#f1f1ee]">
         <GarmentArt product={product} colour={colour} className="absolute inset-0 m-auto h-[90%] w-[90%] transition-transform duration-500 group-hover:scale-[1.04]" />
         <span className="absolute left-0 top-3 bg-ink px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-cream">{badge}</span>
         {wearable && (
@@ -83,7 +83,7 @@ function Card({ product }: { product: Product }) {
         <div className="min-w-0">
           <h3 className="text-[15px] font-medium leading-snug">{product.name}</h3>
           <div className="mt-1 flex items-center gap-3">
-            <span className="font-head text-[18px] text-copper-text">{inr(product.price)}</span>
+            <span className="font-head text-[18px] text-ink">{inr(product.price)}</span>
             {product.colours.length > 1 && (
               <span className="flex" role="radiogroup" aria-label="Colour">
                 {product.colours.map((c, i) => (

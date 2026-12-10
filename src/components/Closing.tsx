@@ -46,7 +46,7 @@ export function Join() {
   }
 
   return (
-    <section id="join" className="band bg-amber text-ink">
+    <section id="join" className="band bg-mist text-ink">
       <div className="mx-auto grid max-w-[1240px] items-center gap-8 min-[860px]:grid-cols-[1fr_1.1fr]">
         <div>
           <h2 className="title">Join your city’s drop group</h2>
@@ -81,7 +81,7 @@ export function Footer() {
   const head = 'mb-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-ink'
   const link = 'py-1 hover:text-ink hover:underline'
   return (
-    <footer id="foot" className="bg-[#efe6d6] px-[max(3vw,16px)] pb-8 pt-[clamp(48px,6vw,80px)] text-[14px] text-stone">
+    <footer id="foot" className="border-t border-line bg-white px-[max(3vw,16px)] pb-8 pt-[clamp(48px,6vw,80px)] text-[14px] text-stone">
       <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-8 min-[860px]:grid-cols-[1.6fr_1fr_1fr_1fr]">
         <div className="col-span-2 min-[860px]:col-span-1">
           <a href="#home" className="text-ink"><Logo /></a>
@@ -107,7 +107,7 @@ export function Footer() {
           <span className="py-1">Delivery across India</span>
         </div>
       </div>
-      <div className="mx-auto mt-12 flex max-w-[1440px] flex-wrap justify-between gap-3 border-t border-[#d9cdb8] pt-5 text-[13px]">
+      <div className="mx-auto mt-12 flex max-w-[1440px] flex-wrap justify-between gap-3 border-t border-[#dededa] pt-5 text-[13px]">
         <span>© 2026 NAAP</span>
         <a href="#home" className="hover:text-ink hover:underline">Back to top</a>
       </div>
