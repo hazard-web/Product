@@ -12,6 +12,7 @@ React 19 + TypeScript + Vite + Tailwind CSS 3 + shadcn/ui. Package manager: pnpm
 - Headlines use Oswald (`title` for section titles, `font-head` elsewhere). Body text is DM Sans. Avoid small labels above headings. The brand line "नाप means measurement" sits under the NAAP wordmark in the hero, and the header logo shows नाप beside NAAP: keep both.
 - Clean, neutral retail layout in the style of big fashion brands: white and light grey grounds, near-black text and main buttons, amber only as an accent. Square corners (2px to 4px radius), hairline `border-line` dividers, no card borders around products, uppercase section titles with the `title` class, buttons with `pill-btn` (square, uppercase, tracked).
 - Page order: hero, fit film, try-on film, NAAP ID, category banners, shop, promises, join, footer. Keep the films and try-on straight after the hero.
+- The hero is "the tape" (`src/components/Hero.tsx`): headline on the left; on the right the heavyweight tee hangs from a rail and grows with the size picked on an amber tape measure (S to 5XL). The hanger stays the same size; only the tee scales (`GRADES` in `src/data.ts`). NAAP appears once at the top of the page, in the header logo.
 - Copy is plain and short. Prices are in rupees with `inr()` from `src/data.ts`.
 
 ## Code

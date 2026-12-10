@@ -15,14 +15,24 @@ const LINKS = [
 
 export function OfferBar() {
   return (
-    <div className="marquee border-b border-line bg-mist py-2 text-ink" aria-label={OFFERS.join(', ')}>
-      <div className="marquee-track" aria-hidden="true">
-        {[...OFFERS, ...OFFERS, ...OFFERS].map((o, i) => (
-          <span key={i} className="whitespace-nowrap px-6 text-[11px] font-semibold uppercase tracking-[0.16em]">
+    <div className="border-b border-line bg-mist text-ink">
+      <div className="hidden h-[34px] items-center justify-center gap-7 text-[11px] font-semibold uppercase tracking-[0.16em] min-[900px]:flex">
+        {OFFERS.slice(0, 4).map((o, i) => (
+          <span key={o} className="flex items-center gap-7">
+            {i > 0 && <b className="font-normal text-amber" aria-hidden="true">✦</b>}
             {o}
-            <b className="pl-12 font-normal text-amber">✦</b>
           </span>
         ))}
+      </div>
+      <div className="marquee py-2 min-[900px]:hidden" aria-label={OFFERS.join(', ')}>
+        <div className="marquee-track" aria-hidden="true">
+          {[...OFFERS, ...OFFERS, ...OFFERS].map((o, i) => (
+            <span key={i} className="whitespace-nowrap px-6 text-[11px] font-semibold uppercase tracking-[0.16em]">
+              {o}
+              <b className="pl-12 font-normal text-amber">✦</b>
+            </span>
+          ))}
+        </div>
       </div>
     </div>
   )

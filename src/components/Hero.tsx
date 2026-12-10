@@ -1,100 +1,78 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { Switch } from '@/components/ui/switch'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { GRADES, PRODUCT, inr, suggestedSize } from '@/data'
 import { useStore } from '@/bag'
 import { cn } from '@/lib/utils'
 
 const HEAVY = PRODUCT.heavy
+const LAST = GRADES.length - 1
 
-function Tape() {
-  const ticks = Array.from({ length: 29 }, (_, i) => {
-    const x = 4 + i * 6
-    const h = i % 5 === 0 ? 10 : 5
-    return <path key={i} d={`M${x} 0v${h}`} />
-  })
-  return (
-    <svg viewBox="0 0 180 20" className="tape mx-auto mt-3 block h-[18px] w-[170px]" aria-hidden="true">
-      <rect width="180" height="20" rx="3" fill="#f0a83a" />
-      <g stroke="#111111" strokeWidth="1.2">{ticks}</g>
-      <rect x="166" y="3" width="10" height="14" rx="1.5" fill="#cfcfca" />
-    </svg>
-  )
-}
-
-export function Hero({ day, onDay }: { day: boolean; onDay: (v: boolean) => void }) {
+export function Hero() {
   const { naapId, add } = useStore()
   const mine = suggestedSize(HEAVY, naapId)
-  const [size, setSize] = useState(mine ?? 'L')
-  const rail = useRef<HTMLDivElement>(null)
-  const colour = day ? 0 : 1
+  const [i, setI] = useState(() => Math.max(0, GRADES.findIndex((g) => g.size === (mine ?? 'L'))))
+  const g = GRADES[i]
 
   useEffect(() => {
-    if (mine) setSize(mine)
+    if (!mine) return
+    const k = GRADES.findIndex((x) => x.size === mine)
+    if (k >= 0) setI(k)
   }, [mine])
 
-  function pick(s: string) {
-    setSize(s)
-    const el = rail.current?.querySelector<HTMLElement>(`[data-size="${s}"]`)
-    const r = rail.current
-    if (el && r && r.scrollWidth > r.clientWidth) r.scrollTo({ left: el.offsetLeft - r.clientWidth / 2 + el.offsetWidth / 2, behavior: 'smooth' })
-  }
-
   return (
-    <section id="home" aria-label="NAAP" className={cn('hero relative flex min-h-[calc(100svh-98px)] flex-col justify-center overflow-hidden', day && 'day')}>
-      <div className="relative mx-auto flex w-full max-w-[1240px] flex-col items-center px-[max(5vw,16px)] pt-[clamp(24px,5vh,56px)] text-center">
-        <h1 className="font-head text-[clamp(72px,min(11vw,13vh),132px)] font-bold leading-[.85] tracking-[0.03em]">NAAP</h1>
-        <Tape />
-        <p className="soft mt-2.5 text-[15px] tracking-[0.02em]"><span lang="hi" className="font-semibold">नाप</span> means measurement</p>
-        <p className="font-head mt-[clamp(14px,2.4vh,24px)] text-[clamp(24px,2.4vw,34px)] font-medium uppercase tracking-[0.02em]">Clothes that fit India.</p>
-        <div className="mt-[clamp(14px,2.4vh,24px)] flex flex-wrap justify-center gap-2.5">
-          <a href="#shop" className={cn('pill-btn', day ? 'bg-ink text-white hover:bg-black' : 'bg-white text-ink hover:bg-white/90')}>Shop now</a>
-          <a href="#size" className={cn('pill-btn border', day ? 'border-ink/30 bg-white/60 text-ink hover:bg-white' : 'border-white/30 text-white hover:bg-white/10')}>Find my size</a>
-        </div>
-      </div>
-
-      <div className="relative mt-[clamp(18px,3.6vh,36px)]">
-        <div className="rail-bar" aria-hidden="true" />
-        <div ref={rail} className="rail" role="radiogroup" aria-label="Heavyweight Oversized Tee sizes">
-          {GRADES.map((g, i) => (
-            <button
-              key={g.size}
-              data-size={g.size}
-              role="radio"
-              aria-checked={size === g.size}
-              aria-label={`Size ${g.size}${g.size === mine ? ', your NAAP ID size' : ''}`}
-              onClick={() => pick(g.size)}
-              className={cn('rail-item', size === g.size && 'on')}
-              style={{ '--sx': g.sx, '--i': i } as CSSProperties}
-            >
-              <span className="drop">
-                <span className="sway">
-                  <svg viewBox={`${300 - 200 * g.sx} 40 ${400 * g.sx} 600`} className="rail-tee" aria-hidden="true">
-                    <use href="#hanger" />
-                    <g transform={`translate(300 138) scale(${g.sx} ${g.sy}) translate(-300 -138)`} className="garment" style={{ color: HEAVY.colours[colour].hex }}>
-                      <use href="#ot" />
-                    </g>
-                  </svg>
-                </span>
-              </span>
-              <span className="rail-chip">
-                {g.size}
-                {g.size === mine && <i className="ml-1.5 inline-block h-2 w-2 rounded-full bg-amber" aria-hidden="true" />}
-              </span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="relative mx-auto flex w-full max-w-[1240px] flex-wrap items-center justify-center gap-x-6 gap-y-3 px-[max(5vw,16px)] pb-6 pt-[clamp(16px,3vh,28px)] min-[760px]:justify-between">
-        <p className="soft text-center text-[14px] min-[760px]:text-left">
-          <span className="strong font-semibold">{HEAVY.name}</span>, {inr(HEAVY.price)} in every size.{mine ? ` Your NAAP ID size is ${mine}.` : ''}
-          <button onClick={() => add(HEAVY.id, size, colour)} className="link-u strong ml-3 align-baseline">Add {size} to bag</button>
+    <section id="home" aria-label="NAAP" className="hero-tape grid bg-mist text-ink min-[900px]:min-h-[calc(100svh-98px)] min-[900px]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] min-[1200px]:grid-cols-[560px_minmax(0,1fr)]">
+      <div className="flex flex-col justify-center px-[max(5vw,20px)] pb-2 pt-10 min-[900px]:py-12 min-[900px]:pl-[clamp(40px,5.5vw,80px)] min-[900px]:pr-10">
+        <p className="text-[15px] font-semibold text-copper-text">
+          <span lang="hi" className="font-bold">नाप</span> means measurement
         </p>
-        <label className={cn('flex min-h-[40px] cursor-pointer items-center gap-2.5 rounded-[2px] px-3.5 text-[11px] font-semibold uppercase tracking-[0.12em]', day ? 'border border-line bg-white/70 text-ink' : 'border border-white/20 text-white')}>
-          Day
-          <Switch checked={!day} onCheckedChange={(v) => onDay(!v)} aria-label="Night view" className="data-[state=checked]:bg-amber data-[state=unchecked]:bg-[#d6d6d2]" />
-          Night
-        </label>
+        <h1 className="font-head mt-4 text-[clamp(52px,5.8vw,84px)] font-semibold uppercase leading-[0.95] tracking-[0.005em]">Clothes that fit India.</h1>
+        <p className="mt-5 max-w-[40ch] text-[16px] leading-relaxed text-stone min-[900px]:text-[17px]">Same heavyweight tee, same {inr(HEAVY.price)}, from S to 5XL. Pick your size on the tape and watch it change.</p>
+        <div className="mt-7 flex flex-wrap gap-2.5">
+          <a href="#shop" className="pill-btn bg-ink text-white hover:bg-black">Shop now</a>
+          <a href="#size" className="pill-btn border border-ink text-ink hover:bg-white">Find my size</a>
+        </div>
+      </div>
+
+      <div className="flex flex-col justify-center px-[max(5vw,20px)] pb-8 pt-6 min-[900px]:py-10 min-[900px]:pl-10 min-[900px]:pr-[clamp(32px,5.5vw,80px)]">
+        <div className="relative" style={{ height: 'calc(var(--tee-base) * 1.45)' }}>
+          <div className="absolute inset-x-0 top-[calc(var(--tee-base)*0.045)] h-[5px] rounded-full bg-[#9a9a96]" aria-hidden="true" />
+          <div className="absolute inset-y-0 left-0 right-[min(110px,30%)] flex justify-center min-[1200px]:right-[240px]">
+            <svg viewBox="20 40 560 580" className="tape-tee h-full w-auto overflow-visible" role="img" aria-label={`Black heavyweight oversized tee in size ${g.size}`}>
+              <use href="#hanger" />
+              <g style={{ color: HEAVY.colours[0].hex, transform: `scale(${g.sx}, ${g.sy})`, transformOrigin: '300px 138px', transition: 'transform 0.5s cubic-bezier(0.3, 1.3, 0.5, 1)' }}>
+                <use href="#ot" />
+              </g>
+            </svg>
+          </div>
+          <div className="absolute right-0 top-[calc(var(--tee-base)*0.18)] grid max-w-[110px] justify-items-end gap-1 text-right min-[1200px]:max-w-none">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-stone min-[900px]:text-[12px]">Your pick</span>
+            <span className="font-head text-[44px] font-bold leading-none min-[900px]:text-[64px]" aria-live="polite">{g.size}</span>
+            <span className="text-[13px] text-stone min-[900px]:text-[14px]">{HEAVY.name}, {inr(HEAVY.price)}</span>
+            {mine && <span className="text-[12px] font-semibold text-copper-text">{g.size === mine ? 'Your NAAP ID size' : `NAAP ID: ${mine}`}</span>}
+            <button onClick={() => add(HEAVY.id, g.size, 0)} className="link-u mt-1.5 min-h-[36px]">Add {g.size} to bag</button>
+          </div>
+        </div>
+
+        <div className="tape-strip relative mt-9 h-16" style={{ '--p': i / LAST } as CSSProperties}>
+          <span className="absolute -top-[18px] h-0 w-0 -translate-x-[9px] border-x-[9px] border-t-[12px] border-x-transparent border-t-ink transition-[left] duration-500" style={{ left: 'calc(var(--tape-pad) + var(--p) * (100% - 2 * var(--tape-pad)))', transitionTimingFunction: 'cubic-bezier(0.3, 1.3, 0.5, 1)' }} aria-hidden="true" />
+          <div className="tape-body absolute inset-0 rounded-[4px]" aria-hidden="true" />
+          <div className="absolute bottom-[6px] top-[18px]" style={{ left: 'var(--tape-pad)', right: 'var(--tape-pad)' }} role="radiogroup" aria-label="Heavyweight Oversized Tee size">
+            {GRADES.map((x, k) => (
+              <button
+                key={x.size}
+                role="radio"
+                aria-checked={k === i}
+                aria-label={`Size ${x.size}${x.size === mine ? ', your NAAP ID size' : ''}`}
+                onClick={() => setI(k)}
+                className={cn('font-head absolute top-0 h-10 min-w-[40px] -translate-x-1/2 rounded-[2px] px-1.5 text-[15px] font-semibold transition-colors min-[900px]:min-w-[52px] min-[900px]:px-2.5 min-[900px]:text-[18px]', k === i ? 'bg-ink text-white' : 'text-ink hover:bg-ink/10')}
+                style={{ left: `${(k / LAST) * 100}%` }}
+              >
+                {x.size}
+                {x.size === mine && k !== i && <i className="absolute -top-1 right-0 h-2 w-2 rounded-full bg-ink" aria-hidden="true" />}
+              </button>
+            ))}
+          </div>
+        </div>
+        <p className="mt-5 text-[13px] text-stone">Tap a size on the tape. The tee grows with it; the hanger and the price stay the same.</p>
       </div>
     </section>
   )

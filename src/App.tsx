@@ -25,7 +25,6 @@ const ZONES: [string, string][] = [
 ]
 
 export default function App() {
-  const [day, setDay] = useState(true)
   const [active, setActive] = useState('')
 
   useEffect(() => {
@@ -45,15 +44,13 @@ export default function App() {
     }
   }, [])
 
-  useEffect(() => kick(), [day])
-
   return (
     <StoreProvider>
       <GarmentDefs />
       <OfferBar />
       <Header active={active} />
       <main>
-        <Hero day={day} onDay={setDay} />
+        <Hero />
         <FitFilm />
         <TryOnFilm />
         <SizeFinder />
