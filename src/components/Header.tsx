@@ -7,20 +7,20 @@ import { cn } from '@/lib/utils'
 
 const OFFERS = ['Free first exchange', 'Cash on delivery', 'XS to 5XL in every design', 'A new artist drop every month', 'Try it on before you buy']
 const LINKS = [
-  { id: 'shop', label: 'Shop' },
-  { id: 'drops', label: 'Artist drops' },
   { id: 'fit', label: 'The fit' },
   { id: 'tryon', label: 'Try-on' },
+  { id: 'shop', label: 'Shop' },
+  { id: 'drops', label: 'Artist drops' },
 ]
 
 export function OfferBar() {
   return (
-    <div className="marquee bg-ink py-2.5 text-cream" aria-label={OFFERS.join(', ')}>
+    <div className="marquee bg-amber py-2.5 text-ink" aria-label={OFFERS.join(', ')}>
       <div className="marquee-track" aria-hidden="true">
         {[...OFFERS, ...OFFERS, ...OFFERS].map((o, i) => (
           <span key={i} className="whitespace-nowrap px-6 text-[12px] font-semibold uppercase tracking-[0.14em]">
             {o}
-            <b className="pl-12 font-normal text-amber">✦</b>
+            <b className="pl-12 font-normal text-copper-text">✦</b>
           </span>
         ))}
       </div>
@@ -28,7 +28,7 @@ export function OfferBar() {
   )
 }
 
-export function Header({ dark, active }: { dark: boolean; active: string }) {
+export function Header({ active }: { active: string }) {
   const { count, setOpen, pulse } = useStore()
   const [bump, setBump] = useState(false)
   const [menu, setMenu] = useState(false)
@@ -41,7 +41,7 @@ export function Header({ dark, active }: { dark: boolean; active: string }) {
   }, [pulse])
 
   return (
-    <header className={cn('sticky top-0 z-40 border-b transition-colors duration-500', dark ? 'border-seam bg-ink text-cream' : 'border-line bg-cream text-ink')}>
+    <header className="sticky top-0 z-40 border-b border-line bg-cream text-ink">
       <div className="mx-auto grid h-16 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-[max(3vw,16px)]">
         <nav aria-label="Main" className="flex items-center">
           <button onClick={() => setMenu(true)} aria-label="Open menu" className="-ml-2.5 grid h-11 w-11 place-items-center min-[900px]:hidden"><Menu className="h-5 w-5" /></button>

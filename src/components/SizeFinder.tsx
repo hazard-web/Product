@@ -83,9 +83,9 @@ export function SizeFinder() {
               ["Women's boxy tee", r.women],
               ['Lounge shorts', r.shorts],
             ].map(([label, size]) => (
-              <div key={label} className="rounded-[2px] bg-ink px-3 py-4 text-center text-cream">
-                <p className="font-head text-[clamp(34px,4vw,48px)] font-bold leading-none text-amber">{size}</p>
-                <p className="mt-2 text-[13px] leading-snug text-dust">{label}</p>
+              <div key={label} className="rounded-[2px] border border-line bg-[#efe6d6] px-3 py-4 text-center text-ink">
+                <p className="font-head text-[clamp(34px,4vw,48px)] font-bold leading-none text-copper-text">{size}</p>
+                <p className="mt-2 text-[13px] leading-snug text-stone">{label}</p>
               </div>
             ))}
           </div>

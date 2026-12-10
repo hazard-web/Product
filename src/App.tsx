@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { StoreProvider } from '@/bag'
 import { GarmentDefs } from '@/components/Art'
 import { Header, OfferBar } from '@/components/Header'
@@ -12,32 +12,29 @@ import { TryOn } from '@/components/TryOn'
 import { Toaster } from '@/components/ui/sonner'
 import { kick, onFrame, startEngine } from '@/lib/engine'
 
-const ZONES: [string, string, (day: boolean) => boolean][] = [
-  ['home', '', (day) => !day],
-  ['categories', 'shop', () => false],
-  ['shop', 'shop', () => false],
-  ['fit', 'fit', () => false],
-  ['size', '', () => false],
-  ['tryon', 'tryon', () => true],
-  ['why', '', () => false],
-  ['join', '', () => false],
-  ['foot', '', () => true],
+const ZONES: [string, string][] = [
+  ['home', ''],
+  ['fit', 'fit'],
+  ['tryon', 'tryon'],
+  ['size', ''],
+  ['categories', 'shop'],
+  ['shop', 'shop'],
+  ['why', ''],
+  ['join', ''],
+  ['foot', ''],
 ]
 
 export default function App() {
-  const [day, setDay] = useState(false)
-  const [bar, setBar] = useState({ dark: true, active: '' })
-  const dayRef = useRef(day)
-  dayRef.current = day
+  const [day, setDay] = useState(true)
+  const [active, setActive] = useState('')
 
   useEffect(() => {
     startEngine()
     const stop = onFrame(() => {
-      for (const [id, nav, dark] of ZONES) {
+      for (const [id, nav] of ZONES) {
         const r = document.getElementById(id)?.getBoundingClientRect()
         if (r && r.top <= 72 && r.bottom > 72) {
-          const d = dark(dayRef.current)
-          setBar((b) => (b.dark === d && b.active === nav ? b : { dark: d, active: nav }))
+          setActive(nav)
           return
         }
       }
@@ -54,14 +51,14 @@ export default function App() {
     <StoreProvider>
       <GarmentDefs />
       <OfferBar />
-      <Header dark={bar.dark} active={bar.active} />
+      <Header active={active} />
       <main>
         <Hero day={day} onDay={setDay} />
+        <FitFilm />
+        <TryOnFilm />
+        <SizeFinder />
         <div id="categories"><Categories /></div>
         <Shop />
-        <FitFilm />
-        <SizeFinder />
-        <TryOnFilm />
         <Promises />
         <Join />
       </main>

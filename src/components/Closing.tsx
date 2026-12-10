@@ -78,13 +78,13 @@ export function Join() {
 }
 
 export function Footer() {
-  const head = 'mb-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-cream'
-  const link = 'py-1 hover:text-cream hover:underline'
+  const head = 'mb-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-ink'
+  const link = 'py-1 hover:text-ink hover:underline'
   return (
-    <footer id="foot" className="bg-ink px-[max(3vw,16px)] pb-8 pt-[clamp(48px,6vw,80px)] text-[14px] text-dust">
+    <footer id="foot" className="bg-[#efe6d6] px-[max(3vw,16px)] pb-8 pt-[clamp(48px,6vw,80px)] text-[14px] text-stone">
       <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-8 min-[860px]:grid-cols-[1.6fr_1fr_1fr_1fr]">
         <div className="col-span-2 min-[860px]:col-span-1">
-          <a href="#home" className="text-cream"><Logo /></a>
+          <a href="#home" className="text-ink"><Logo /></a>
           <p className="mt-4 max-w-[34ch]">Clothes that fit India. Naap means measurement, and every piece is cut for Indian bodies, in every size.</p>
         </div>
         <nav aria-label="Shop links" className="grid content-start">
@@ -107,9 +107,9 @@ export function Footer() {
           <span className="py-1">Delivery across India</span>
         </div>
       </div>
-      <div className="mx-auto mt-12 flex max-w-[1440px] flex-wrap justify-between gap-3 border-t border-seam pt-5 text-[13px]">
+      <div className="mx-auto mt-12 flex max-w-[1440px] flex-wrap justify-between gap-3 border-t border-[#d9cdb8] pt-5 text-[13px]">
         <span>© 2026 NAAP</span>
-        <a href="#home" className="hover:text-cream hover:underline">Back to top</a>
+        <a href="#home" className="hover:text-ink hover:underline">Back to top</a>
       </div>
     </footer>
   )

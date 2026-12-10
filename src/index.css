@@ -186,14 +186,14 @@
 .film-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .film-card {
   position: absolute; right: max(3vw, 16px); bottom: clamp(16px, 4vh, 40px); width: min(400px, calc(100% - 32px));
-  padding: 22px 24px 12px; border-radius: 4px; color: #f6f0e4; background: #24211a; border: 1px solid #3a352b;
+  padding: 22px 24px 12px; border-radius: 4px; color: #17140f; background: #fcf9f2; border: 1px solid #e5dccb; box-shadow: 0 10px 30px -20px rgba(23, 20, 15, 0.35);
 }
 .film-cue { position: absolute; left: max(3vw, 16px); bottom: 36px; }
 .step-in { animation: stepIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @keyframes stepIn { from { opacity: 0; transform: translateY(14px); } }
 .bar { position: relative; flex: 1; height: 32px; }
-.bar::before, .bar i { content: ''; position: absolute; left: 0; right: 0; top: 15px; height: 3px; border-radius: 3px; background: #3a352b; }
-.bar i { background: #f0a83a; transform-origin: left; transform: scaleX(0); }
+.bar::before, .bar i { content: ''; position: absolute; left: 0; right: 0; top: 15px; height: 3px; border-radius: 3px; background: #e5dccb; }
+.bar i { background: #c17a44; transform-origin: left; transform: scaleX(0); }
 @media (max-width: 899px) {
   .film-card { left: 16px; right: 16px; width: auto; max-width: 460px; margin-left: auto; bottom: 16px; padding: 18px 18px 8px; }
   .film-cue { display: none; }

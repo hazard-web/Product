@@ -20,10 +20,10 @@ const THUMBS = [
 const SIZES = ['S', 'M', 'L', 'XL', '2XL']
 
 export function setupTryOn(svg: SVGSVGElement, card: HTMLElement) {
-  svg.innerHTML = `<defs><radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="600" cy="400" r="420"><stop offset="0" stop-color="${AMBER}" stop-opacity=".22"/><stop offset="1" stop-color="${AMBER}" stop-opacity="0"/></radialGradient><clipPath id="photoClip"><rect x="470" y="128" width="260" height="356" rx="16"/></clipPath></defs>
-<rect x="-4000" y="-4000" width="9200" height="9000" fill="${INK}"/>
+  svg.innerHTML = `<defs><radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="600" cy="400" r="420"><stop offset="0" stop-color="${AMBER}" stop-opacity=".26"/><stop offset="1" stop-color="${AMBER}" stop-opacity="0"/></radialGradient><clipPath id="photoClip"><rect x="470" y="128" width="260" height="356" rx="16"/></clipPath></defs>
+<rect x="-4000" y="-4000" width="9200" height="9000" fill="${CREAM}"/>
 <circle cx="600" cy="400" r="420" fill="url(#glow)"/>
-<g data-k="chips" font-family="'DM Sans',sans-serif" font-size="17" font-weight="500">${CHIPS.map((c) => `<g><rect x="${-(c.t.length * 4.6 + 22)}" y="-20" width="${c.t.length * 9.2 + 44}" height="40" rx="20" fill="${COAL}" stroke="#3a352b"/><text text-anchor="middle" y="6" fill="${CREAM}">${c.t}</text></g>`).join('')}</g>
+<g data-k="chips" font-family="'DM Sans',sans-serif" font-size="17" font-weight="500">${CHIPS.map((c) => `<g><rect x="${-(c.t.length * 4.6 + 22)}" y="-20" width="${c.t.length * 9.2 + 44}" height="40" rx="20" fill="#fcf9f2" stroke="#e5dccb"/><text text-anchor="middle" y="6" fill="${INK}">${c.t}</text></g>`).join('')}</g>
 <rect x="436" y="56" width="328" height="668" rx="48" fill="${COAL}" stroke="#3a352b" stroke-width="2"/>
 <rect x="452" y="72" width="296" height="636" rx="36" fill="${CREAM}"/>
 <rect x="566" y="84" width="68" height="18" rx="9" fill="${COAL}"/>

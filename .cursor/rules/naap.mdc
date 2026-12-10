@@ -10,7 +10,8 @@ React 19 + TypeScript + Vite + Tailwind CSS 3 + shadcn/ui. Package manager: pnpm
 ## Brand
 - Colours come from Tailwind tokens in `tailwind.config.js`: `ink` #17140f, `coal` #24211a, `seam` #3a352b, `cream` #f6f0e4, `paper` #fcf9f2, `line` #e5dccb, `amber` #f0a83a, `copper` #c17a44, `copper-text` #a8561b (copper for text on cream), `stone` #6b6358, `dust` #b9ae9c. Use these tokens, not new hex values.
 - Headlines use Oswald (`title` for section titles, `font-head` elsewhere). Body text is DM Sans. Avoid small labels above headings except in the hero.
-- Clean retail layout: square corners (2px to 4px radius), hairline `border-line` dividers, no card borders around products, uppercase section titles with the `title` class, buttons with `pill-btn` (square, uppercase, tracked). Sections alternate dark (`bg-ink`) and cream (`bg-cream`).
+- Clean, light retail layout: cream and sand grounds, amber for the offer strip and join band, black only for text, garments, the phone and primary buttons. Square corners (2px to 4px radius), hairline `border-line` dividers, no card borders around products, uppercase section titles with the `title` class, buttons with `pill-btn` (square, uppercase, tracked).
+- Page order: hero, fit film, try-on film, NAAP ID, category banners, shop, promises, join, footer. Keep the films and try-on straight after the hero.
 - Copy is plain and short. Prices are in rupees with `inr()` from `src/data.ts`.
 
 ## Code

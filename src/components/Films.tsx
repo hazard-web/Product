@@ -4,17 +4,15 @@ import { setupFit } from '@/films/fit'
 import { setupTryOn } from '@/films/tryon'
 import { FIT_STEPS, TRY_STEPS } from '@/data'
 import { useStore } from '@/bag'
-import { cn } from '@/lib/utils'
 
 type Setup = (svg: SVGSVGElement, card: HTMLElement) => { render: (p: number) => void; fit?: () => void }
 
-function Film({ id, label, drawingLabel, steps, setup, dark, children }: {
+function Film({ id, label, drawingLabel, steps, setup, children }: {
   id: string
   label: string
   drawingLabel: string
   steps: { title: string; text: string }[]
   setup: Setup
-  dark?: boolean
   children: ReactNode
 }) {
   const section = useRef<HTMLElement>(null)
@@ -40,12 +38,12 @@ function Film({ id, label, drawingLabel, steps, setup, dark, children }: {
     <section id={id} ref={section} className="film" aria-label={label}>
       <div className="film-pin">
         <svg ref={svg} className="film-svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label={drawingLabel} />
-        <span className={cn('cue film-cue', dark ? 'text-dust' : 'text-stone')}><i />Scroll to discover</span>
+        <span className="cue film-cue text-stone"><i />Scroll to discover</span>
         <div ref={card} className="film-card">
           <div key={step} className="step-in">
-            <p className="font-head text-[44px] font-bold leading-none text-amber">{step + 1}</p>
+            <p className="font-head text-[44px] font-bold leading-none text-copper">{step + 1}</p>
             <h3 className="font-head mt-2 text-[clamp(24px,2.3vw,30px)] uppercase">{steps[step].title}</h3>
-            <p className="mt-2 text-[15px] text-dust min-[900px]:text-base">{steps[step].text}</p>
+            <p className="mt-2 text-[15px] text-stone min-[900px]:text-base">{steps[step].text}</p>
           </div>
           {children}
           <div className="mt-2 flex gap-2" role="group" aria-label="Steps">
@@ -94,7 +92,6 @@ export function TryOnFilm() {
       drawingLabel="On a phone, a shopper uploads a photo, picks a design and size, and sees the tee on themselves"
       steps={TRY_STEPS}
       setup={setupTryOn}
-      dark
     >
       <button onClick={() => openTryOn()} className="pill-btn mt-4 w-full bg-amber text-ink hover:bg-[#f5b85a]">Try it on your photo</button>
     </Film>
