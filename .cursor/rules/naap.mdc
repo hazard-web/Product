@@ -1,0 +1,24 @@
+---
+description: NAAP store conventions
+alwaysApply: true
+---
+
+# NAAP store
+
+React 19 + TypeScript + Vite + Tailwind CSS 3 + shadcn/ui. Package manager: pnpm. Path alias `@/` points to `src/`.
+
+## Brand
+- Colours come from Tailwind tokens in `tailwind.config.js`: `ink` #17140f, `coal` #24211a, `seam` #3a352b, `cream` #f6f0e4, `paper` #fcf9f2, `line` #e5dccb, `amber` #f0a83a, `copper` #c17a44, `copper-text` #a8561b (copper for text on cream), `stone` #6b6358, `dust` #b9ae9c. Use these tokens, not new hex values.
+- Headlines use the `font-head` class (Oswald). Body text is DM Sans. Small labels above headings use the `eyebrow` class, in `text-amber` on dark grounds and `text-copper-text` on cream.
+- Sections alternate dark (`bg-ink`) and cream (`bg-cream`), with rounded cards: `bg-paper` with a `border` on cream, `bg-coal` with `border-seam` on dark.
+- Copy is plain and short. Prices are in rupees with `inr()` from `src/data.ts`.
+
+## Code
+- Product data, sizes, film steps and the NAAP ID size logic live in `src/data.ts`. Add products there, not in components.
+- Shared state (bag, saved NAAP ID, try-on panel) is in `src/bag.tsx` via `useStore()`.
+- Garments and prints are SVG `<g>` groups in `src/svg-defs.ts`, drawn as a left half and mirrored. Render them with `<GarmentArt>` from `src/components/Art.tsx`.
+- The scroll films (`src/films/*.ts`) set SVG attributes directly in `render(p)`, where `p` runs from 0 to 1. `src/lib/engine.ts` calls them on scroll. Do not move per-frame updates into React state.
+- Use the shadcn components in `src/components/ui/` before writing new ones.
+- Keep tap targets at least 44px and keep `aria-label`s on icon-only buttons.
+- Respect `prefers-reduced-motion` (already handled globally in `src/index.css`).
+- Run `pnpm build` after changes; it type-checks.
