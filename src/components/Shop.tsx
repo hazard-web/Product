@@ -19,8 +19,8 @@ function showShop(f: Filter) {
 
 export function Categories() {
   const tiles = [
-    { f: 'basic' as Filter, title: 'The basics', sub: 'Heavyweight tees and shorts, from ₹549', product: PRODUCT.heavy, colour: 0, bg: 'bg-[#ececea] text-ink', btn: 'border-ink text-ink hover:bg-ink hover:text-cream' },
-    { f: 'artist' as Filter, title: 'Artist drops', sub: 'Indian art, printed to order, ₹799', product: PRODUCT.warli, colour: 0, bg: 'bg-amber text-ink', btn: 'border-ink text-ink hover:bg-ink hover:text-cream' },
+    { f: 'basic' as Filter, title: 'The basics', sub: 'Heavyweight tees and shorts, from ₹549', product: PRODUCT.heavy, colour: 0, bg: 'bg-[#ececea] text-ink', btn: 'bg-ink text-white group-hover:bg-black' },
+    { f: 'artist' as Filter, title: 'Artist drops', sub: 'Indian art, printed to order, ₹799', product: PRODUCT.warli, colour: 0, bg: 'bg-amber text-ink', btn: 'bg-ink text-white group-hover:bg-black' },
   ]
   return (
     <section aria-label="Shop by category" className="grid gap-[3px] bg-cream min-[760px]:grid-cols-2">
@@ -30,7 +30,7 @@ export function Categories() {
           <span className="absolute bottom-[clamp(24px,4vw,48px)] left-[clamp(20px,4vw,48px)] grid justify-items-start gap-3">
             <span className="title text-[clamp(34px,3.6vw,52px)]">{t.title}</span>
             <span className="max-w-[24ch] text-[15px] opacity-80">{t.sub}</span>
-            <span className={cn('pill-btn mt-1 border', t.btn)}>Shop now</span>
+            <span className={cn('pill-btn mt-1', t.btn)}>Shop now</span>
           </span>
         </button>
       ))}
@@ -44,15 +44,15 @@ function Card({ product }: { product: Product }) {
   const [colour, setColour] = useState(0)
   const [open, setOpen] = useState(false)
   const wearable = product.fit !== 'shorts'
-  const badge = product.kind === 'artist' ? 'Artist drop' : `${product.sizes[0]}–${product.sizes[product.sizes.length - 1]}`
+  const range = `${product.sizes[0]}–${product.sizes[product.sizes.length - 1]}`
 
   return (
     <article id={`t-${product.id}`} className="group min-w-0">
       <div className="relative aspect-[4/5] overflow-hidden bg-[#f1f1ee]">
         <GarmentArt product={product} colour={colour} className="absolute inset-0 m-auto h-[90%] w-[90%] transition-transform duration-500 group-hover:scale-[1.04]" />
-        <span className="absolute left-0 top-3 bg-ink px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-cream">{badge}</span>
+        {product.kind === 'artist' && <span className="absolute left-0 top-3 bg-ink px-2.5 py-1 text-[12px] font-semibold uppercase tracking-[0.1em] text-cream max-[899px]:hidden">Artist drop</span>}
         {wearable && (
-          <button onClick={() => openTryOn(product.id, colour)} className="absolute right-2 top-2 h-9 bg-paper/90 px-3 text-[11px] font-semibold uppercase tracking-[0.1em] transition-opacity hover:bg-paper min-[900px]:opacity-0 min-[900px]:focus-visible:opacity-100 min-[900px]:group-hover:opacity-100">
+          <button onClick={() => openTryOn(product.id, colour)} aria-label={`Try on ${product.name}`} className="absolute right-1.5 top-1.5 h-11 bg-paper/90 px-3 text-[12px] font-semibold uppercase tracking-[0.1em] transition-opacity hover:bg-paper min-[900px]:opacity-0 min-[900px]:focus-visible:opacity-100 min-[900px]:group-hover:opacity-100">
             Try on
           </button>
         )}
@@ -70,7 +70,7 @@ function Card({ product }: { product: Product }) {
                     add(product.id, s, colour)
                     setOpen(false)
                   }}
-                  className={cn('h-10 border bg-white text-[13px] font-semibold hover:border-ink hover:bg-ink hover:text-cream', s === mine ? 'border-amber ring-1 ring-amber' : 'border-line')}
+                  className={cn('h-11 border bg-white text-[13px] font-semibold hover:border-ink hover:bg-ink hover:text-cream', s === mine ? 'border-amber ring-1 ring-amber' : 'border-line')}
                 >
                   {s}
                 </button>
@@ -82,19 +82,23 @@ function Card({ product }: { product: Product }) {
       <div className="mt-3 flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="text-[15px] font-medium leading-snug">{product.name}</h3>
-          <div className="mt-1 flex items-center gap-3">
+          <div className="mt-0.5 flex flex-wrap items-center gap-x-2">
             <span className="font-head text-[18px] text-ink">{inr(product.price)}</span>
             {product.colours.length > 1 && (
               <span className="flex" role="radiogroup" aria-label="Colour">
                 {product.colours.map((c, i) => (
-                  <button key={c.name} role="radio" aria-checked={colour === i} aria-label={c.name} onClick={() => setColour(i)} className="grid h-9 w-8 place-items-center">
+                  <button key={c.name} role="radio" aria-checked={colour === i} aria-label={c.name} onClick={() => setColour(i)} className="grid h-11 w-11 place-items-center">
                     <i className={cn('h-[18px] w-[18px] rounded-full shadow-[inset_0_0_0_1px_rgba(0,0,0,.2)]', colour === i && 'ring-1 ring-ink ring-offset-2 ring-offset-cream')} style={{ background: c.hex }} />
                   </button>
                 ))}
               </span>
             )}
           </div>
-          {mine ? <p className="mt-0.5 text-[13px] font-medium text-copper-text">Your size: {mine}</p> : <p className="mt-0.5 text-[13px] text-stone max-[899px]:hidden">{product.blurb}</p>}
+          <p className="text-[13px] text-stone">
+            Sizes {range}
+            {mine && <span className="font-medium text-copper-text"> · Your size {mine}</span>}
+          </p>
+          <p className="mt-0.5 text-[13px] text-stone max-[899px]:hidden">{product.blurb}</p>
         </div>
         <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? 'Close sizes' : `Add ${product.name} to bag`} className="grid h-11 w-11 shrink-0 place-items-center border border-ink/20 transition-colors hover:bg-ink hover:text-cream">
           {open ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}

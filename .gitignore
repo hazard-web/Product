@@ -26,3 +26,4 @@ dist-ssr
 .parcel-cache
 dist-single
 naap-single-file.html
+bundle-entry.html

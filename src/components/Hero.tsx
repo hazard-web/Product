@@ -47,18 +47,20 @@ export function Hero() {
             </svg>
           </div>
           <div className="absolute right-0 top-[calc(var(--tee-base)*0.18)] grid max-w-[110px] justify-items-end gap-1 text-right min-[1200px]:max-w-none">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-stone min-[900px]:text-[12px]">Your pick</span>
+            <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-stone">Your pick</span>
             <span className="font-head text-[44px] font-bold leading-none min-[900px]:text-[64px]" aria-live="polite">{g.size}</span>
             <span className="text-[13px] text-stone min-[900px]:text-[14px]">{HEAVY.name}, {inr(HEAVY.price)}</span>
             {mine && <span className="text-[12px] font-semibold text-copper-text">{g.size === mine ? 'Your NAAP ID size' : `NAAP ID: ${mine}`}</span>}
-            <button onClick={() => add(HEAVY.id, g.size, 0)} className="link-u mt-1.5 min-h-[36px]">Add {g.size} to bag</button>
+            <button onClick={() => add(HEAVY.id, g.size, 0)} aria-label={`Add ${g.size} to bag, ${HEAVY.name}`} className="pill-btn mt-2 min-h-11 border border-ink px-4 text-[12px] text-ink hover:bg-ink hover:text-white">
+              <span>Add {g.size}<span className="hidden min-[900px]:inline"> to bag</span></span>
+            </button>
           </div>
         </div>
 
         <div className="tape-strip relative mt-9 h-16" style={{ '--p': i / LAST } as CSSProperties}>
           <span className="absolute -top-[18px] h-0 w-0 -translate-x-[9px] border-x-[9px] border-t-[12px] border-x-transparent border-t-ink transition-[left] duration-500" style={{ left: 'calc(var(--tape-pad) + var(--p) * (100% - 2 * var(--tape-pad)))', transitionTimingFunction: 'cubic-bezier(0.3, 1.3, 0.5, 1)' }} aria-hidden="true" />
           <div className="tape-body absolute inset-0 rounded-[4px]" aria-hidden="true" />
-          <div className="absolute bottom-[6px] top-[18px]" style={{ left: 'var(--tape-pad)', right: 'var(--tape-pad)' }} role="radiogroup" aria-label="Heavyweight Oversized Tee size">
+          <div className="absolute bottom-[2px] top-[18px]" style={{ left: 'var(--tape-pad)', right: 'var(--tape-pad)' }} role="radiogroup" aria-label="Heavyweight Oversized Tee size">
             {GRADES.map((x, k) => (
               <button
                 key={x.size}
@@ -66,7 +68,7 @@ export function Hero() {
                 aria-checked={k === i}
                 aria-label={`Size ${x.size}${x.size === mine ? ', your NAAP ID size' : ''}`}
                 onClick={() => setI(k)}
-                className={cn('font-head absolute top-0 h-10 min-w-[40px] -translate-x-1/2 rounded-[2px] px-1.5 text-[15px] font-semibold transition-colors min-[900px]:min-w-[52px] min-[900px]:px-2.5 min-[900px]:text-[18px]', k === i ? 'bg-ink text-white' : 'text-ink hover:bg-ink/10')}
+                className={cn('font-head absolute top-0 h-11 min-w-[44px] -translate-x-1/2 rounded-[2px] px-1.5 text-[15px] font-semibold transition-colors min-[900px]:min-w-[52px] min-[900px]:px-2.5 min-[900px]:text-[18px]', k === i ? 'bg-ink text-white' : 'text-ink hover:bg-ink/10')}
                 style={{ left: `${(k / LAST) * 100}%` }}
               >
                 {x.size}

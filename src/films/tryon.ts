@@ -18,6 +18,7 @@ const THUMBS = [
   { art: 'art-chai', base: '#efe9dc' },
 ]
 const SIZES = ['S', 'M', 'L', 'XL', '2XL']
+const PHONE_R = 764 // right edge of the drawn phone
 
 export function setupTryOn(svg: SVGSVGElement, card: HTMLElement) {
   svg.innerHTML = `<defs><radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="600" cy="400" r="420"><stop offset="0" stop-color="${AMBER}" stop-opacity=".26"/><stop offset="1" stop-color="${AMBER}" stop-opacity="0"/></radialGradient><clipPath id="photoClip"><rect x="470" y="128" width="260" height="356" rx="16"/></clipPath></defs>
@@ -54,12 +55,44 @@ export function setupTryOn(svg: SVGSVGElement, card: HTMLElement) {
   const buy = q<SVGGElement>('buy')
   const check = q<SVGGElement>('check')
 
+  // Size each label to its real text width (after the web font loads), so the pill always fits the words.
+  let half: number[] = []
+  const sizeChips = () => {
+    half = chips.map((g) => {
+      const w = Math.ceil((g.querySelector('text') as SVGTextContentElement).getComputedTextLength()) + 44
+      const r = g.querySelector('rect') as SVGRectElement
+      r.setAttribute('x', String(-w / 2))
+      r.setAttribute('width', String(w))
+      return w / 2
+    })
+  }
+  document.fonts?.ready.then(() => { half = [] })
+
   function render(p: number) {
     const z = ease(seg(p, 0, 1)) * 0.08
     aimCamera(svg, card, { x: 360 + z * 240, y: 40 + z * 360, w: 480 * (1 - z), h: 720 * (1 - z) })
+    // Phones have no room beside the handset, so the floating labels only show on wider screens.
+    const wide = (svg.clientWidth || innerWidth) >= 600
+    if (wide && !half.length) sizeChips()
+    const vb = svg.viewBox.baseVal
+    const k = vb.width / (svg.clientWidth || innerWidth)
+    const cardL = vb.x + card.offsetLeft * k
+    const cardT = vb.y + card.offsetTop * k
     chips.forEach((g, i) => {
+      if (!wide) {
+        g.style.opacity = '0'
+        return
+      }
       const c = CHIPS[i]
-      g.setAttribute('transform', `translate(${c.x} ${(c.y + (p - 0.5) * -160 * c.depth).toFixed(1)})`)
+      const hw = half[i] ?? 70
+      let y = c.y + (p - 0.5) * -160 * c.depth
+      let x = Math.min(Math.max(c.x, vb.x + hw + 16), vb.x + vb.width - hw - 16)
+      // Keep clear of the step card in the corner: slide left if there is room beside the phone, otherwise sit above the card.
+      if (x + hw > cardL - 16 && y + 20 > cardT - 16) {
+        if (cardL - 16 - 2 * hw >= PHONE_R + 16) x = cardL - 16 - hw
+        else y = cardT - 36
+      }
+      g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`)
       g.style.opacity = String(seg(p, 0.05 + i * 0.05, 0.15 + i * 0.05))
     })
     const step = Math.min(2, Math.floor(p * 3))

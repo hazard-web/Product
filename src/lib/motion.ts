@@ -28,7 +28,8 @@ function freeArea(svg: SVGSVGElement, card: HTMLElement | null) {
   const H = svg.clientHeight || innerHeight
   if (W >= 900) return { W, H, x: 24, y: 92, w: W - 330, h: H - 130 }
   const top = card ? card.offsetTop : H * 0.6
-  return { W, H, x: 12, y: 76, w: W - 24, h: Math.max(150, top - 90) }
+  // Leave room under the header for the Skip to shop button.
+  return { W, H, x: 12, y: 136, w: W - 24, h: Math.max(150, top - 150) }
 }
 
 export function aimCamera(svg: SVGSVGElement, card: HTMLElement | null, b: Box) {

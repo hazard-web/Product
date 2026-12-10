@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "bundle": "parcel build index.html --dist-dir dist-single --no-source-maps && html-inline dist-single/index.html > naap-single-file.html"
+    "bundle": "node scripts/single-file.mjs pre && parcel build bundle-entry.html --dist-dir dist-single --no-source-maps && html-inline dist-single/bundle-entry.html > naap-single-file.html && node scripts/single-file.mjs post"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.12",

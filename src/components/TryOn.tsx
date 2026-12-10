@@ -147,7 +147,7 @@ export function TryOn() {
               <p className="mt-2 text-[13px] text-stone">{mine ? `NAAP ID suggests ${mine}.` : naapId ? 'This design doesn’t come in your NAAP ID size yet.' : 'Save your NAAP ID to get a size suggestion.'}</p>
             </div>
 
-            <button onClick={() => { add(pick.id, size, pick.colour); closeTryOn() }} className="pill-btn bg-amber text-ink hover:bg-[#f5b85a]">Add to bag, {inr(p.price)}</button>
+            <button onClick={() => { add(pick.id, size, pick.colour); closeTryOn() }} className="pill-btn bg-ink text-white hover:bg-black">Add to bag, {inr(p.price)}</button>
           </div>
         </div>
       </DialogContent>

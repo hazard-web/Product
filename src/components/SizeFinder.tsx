@@ -22,7 +22,7 @@ function Slider({ id, label, unit, min, max, value, onChange }: { id: string; la
             max={max}
             value={value}
             onChange={(e) => onChange(Math.min(max, Math.max(min, Number(e.target.value) || min)))}
-            className="h-10 w-[72px] rounded-[2px] border bg-white px-2 text-right text-base font-semibold"
+            className="h-11 w-[72px] rounded-[2px] border bg-white px-2 text-right text-base font-semibold"
           />
           <span className="text-sm text-stone">{unit}</span>
         </span>

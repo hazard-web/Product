@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { ArrowDown } from 'lucide-react'
 import { registerFilm, scrollToStep } from '@/lib/engine'
 import { setupFit } from '@/films/fit'
 import { setupTryOn } from '@/films/tryon'
@@ -39,6 +40,7 @@ function Film({ id, label, drawingLabel, steps, setup, children }: {
       <div className="film-pin">
         <svg ref={svg} className="film-svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label={drawingLabel} />
         <span className="cue film-cue text-stone"><i />Scroll to discover</span>
+        <a href="#shop" className="film-skip">Skip to shop <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" /></a>
         <div ref={card} className="film-card">
           <div key={step} className="step-in">
             <p className="font-head text-[44px] font-bold leading-none text-ink">{step + 1}</p>
@@ -78,7 +80,7 @@ export function FitFilm() {
       steps={FIT_STEPS}
       setup={setupFit}
     >
-      <a href="#shop" onClick={() => flash('heavy')} className="pill-btn mt-4 w-full bg-amber text-ink hover:bg-[#f5b85a]">See the heavyweight tee, ₹699</a>
+      <a href="#shop" onClick={() => flash('heavy')} className="pill-btn mt-4 w-full bg-ink text-white hover:bg-black">See the heavyweight tee, ₹699</a>
     </Film>
   )
 }
@@ -93,7 +95,7 @@ export function TryOnFilm() {
       steps={TRY_STEPS}
       setup={setupTryOn}
     >
-      <button onClick={() => openTryOn()} className="pill-btn mt-4 w-full bg-amber text-ink hover:bg-[#f5b85a]">Try it on your photo</button>
+      <button onClick={() => openTryOn()} className="pill-btn mt-4 w-full bg-ink text-white hover:bg-black">Try it on your photo</button>
     </Film>
   )
 }
