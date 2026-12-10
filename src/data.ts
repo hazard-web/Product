@@ -52,6 +52,17 @@ export const TRY_STEPS = [
   { title: 'See it on you', text: 'Check the fit and the design before you pay.' },
 ]
 
+export const GRADES = [
+  { size: 'S', sx: 0.88, sy: 0.95 },
+  { size: 'M', sx: 0.94, sy: 0.975 },
+  { size: 'L', sx: 1, sy: 1 },
+  { size: 'XL', sx: 1.07, sy: 1.02 },
+  { size: '2XL', sx: 1.14, sy: 1.04 },
+  { size: '3XL', sx: 1.22, sy: 1.06 },
+  { size: '4XL', sx: 1.3, sy: 1.08 },
+  { size: '5XL', sx: 1.38, sy: 1.1 },
+]
+
 export const inr = (n: number) => '₹' + n.toLocaleString('en-IN')
 
 export type Build = 'slim' | 'regular' | 'broad'

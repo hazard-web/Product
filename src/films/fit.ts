@@ -1,20 +1,10 @@
 import { aimCamera, back, ease, lerp, seg, svgEl, type Box } from '@/lib/motion'
 import { OT_OUTLINE } from '@/svg-defs'
+import { GRADES } from '@/data'
 
 const INK = '#17140f'
 const COPPER = '#a8561b'
 const AMBER = '#f0a83a'
-
-const GRADES = [
-  { size: 'S', sx: 0.88, sy: 0.95 },
-  { size: 'M', sx: 0.94, sy: 0.975 },
-  { size: 'L', sx: 1, sy: 1 },
-  { size: 'XL', sx: 1.07, sy: 1.02 },
-  { size: '2XL', sx: 1.14, sy: 1.04 },
-  { size: '3XL', sx: 1.22, sy: 1.06 },
-  { size: '4XL', sx: 1.3, sy: 1.08 },
-  { size: '5XL', sx: 1.38, sy: 1.1 },
-]
 
 const MEASURE: Box = { x: 340, y: 150, w: 560, h: 540 }
 const NEST: Box = { x: 280, y: 150, w: 640, h: 600 }
